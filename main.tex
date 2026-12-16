@@ -1,0 +1,39 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\proofname}{Chứng minh}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{^{\mathsf T}}
+\DeclareMathOperator{\spn}{span}
+\newtcolorbox{dinhnghia}[1]{enhanced,breakable,colback=blue!4,colframe=blue!55!black,title={Định nghĩa: #1}}
+\newtcolorbox{ketqua}[1][Cần nhớ]{enhanced,breakable,colback=green!5,colframe=green!45!black,title={#1}}
+\theoremstyle{plain}
+\newtheorem{dl}{Định lý}[section]
+\theoremstyle{definition}
+\newtheorem{vd}[dl]{Ví dụ}
+\newenvironment{giai}{\par\noindent\textit{Lời giải.}\ }{\par\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Phương pháp số trong đại số tuyến tính\\[4pt]\large Ghi chép bài giảng --- HUS}
+\author{ZetaFlyer}
+\date{}
+\begin{document}
+\maketitle
+Giáo trình môn học: L.\,N. Trefethen, D. Bau III, \emph{Numerical Linear Algebra}, SIAM.
+
+Nội dung môn: giải hệ phương trình bậc nhất; phân tích ma trận; giá trị riêng, vectơ riêng.
+\tableofcontents
+\newpage
+\input{buoi1}
+\newpage
+\input{buoi2}
+\end{document}

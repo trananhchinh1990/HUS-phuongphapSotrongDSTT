@@ -1,0 +1,216 @@
+\part*{Buổi 1. Hệ phương trình bậc nhất và ma trận}
+\addcontentsline{toc}{part}{Buổi 1. Hệ phương trình bậc nhất và ma trận}
+
+\section{Phương trình và hệ phương trình bậc nhất}
+\subsection{Phương trình $ax=b$}
+\begin{ketqua}
+\begin{itemize}[nosep]
+\item $a\ne0$: nghiệm duy nhất $x=b/a$ (nhân hai vế với $1/a$).
+\item $a=0,\ b=0$: phương trình $0x=0$ đúng với mọi $x$, có vô số nghiệm.
+\item $a=0,\ b\ne0$: phương trình $0x=b$ có vế trái luôn bằng $0\ne b$, vô nghiệm.
+\end{itemize}
+\end{ketqua}
+
+\begin{vd} Giải $3x+4y=7$.\end{vd}
+\begin{giai}
+Chuyển $4y$ sang vế phải: $3x=7-4y$. Chia hai vế cho $3$: $x=\dfrac{7-4y}{3}$.
+Ẩn $y$ lấy tuỳ ý, nên tập nghiệm là $\left\{\left(\dfrac{7-4y}{3};\,y\right): y\in\R\right\}$.
+Thử: $y=1$ cho $x=1$ và $3\cdot1+4\cdot1=7$.
+\end{giai}
+
+\begin{vd} Giải $3x_1+4x_2+0x_3+\dots+0x_{100}=7$.\end{vd}
+\begin{giai}
+Các số hạng $0x_3,\dots,0x_{100}$ luôn bằng $0$, nên phương trình là $3x_1+4x_2=7$, suy ra $x_1=\dfrac{7-4x_2}{3}$.
+Nghiệm: $\left(\dfrac{7-4x_2}{3},x_2,x_3,\dots,x_{100}\right)$ với $x_2,\dots,x_{100}\in\R$ tuỳ ý ($99$ ẩn tự do).
+\end{giai}
+
+\subsection{Hệ $m$ phương trình, $n$ ẩn}
+\[
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\dots+a_{1n}x_n=b_1\\
+a_{21}x_1+a_{22}x_2+\dots+a_{2n}x_n=b_2\\
+\qquad\cdots\\
+a_{m1}x_1+a_{m2}x_2+\dots+a_{mn}x_n=b_m
+\end{cases}
+\]
+Nghiệm của hệ là bộ $(x_1,\dots,x_n)$ thoả mãn đồng thời cả $m$ phương trình.
+
+\begin{ketqua}[Ba phép biến đổi tương đương]
+\begin{enumerate}[nosep]
+\item Nhân hai vế của một phương trình với một số khác $0$.
+\item Đổi chỗ hai phương trình.
+\item Cộng vào một phương trình một bội của phương trình khác.
+\end{enumerate}
+\end{ketqua}
+\begin{proof}
+Mỗi phép biến đổi cho hệ mới mà mọi nghiệm của hệ cũ đều thoả mãn: nhân một đẳng thức đúng với một số, đổi thứ tự, hay cộng các đẳng thức đúng đều cho đẳng thức đúng. Ngược lại, mỗi phép đều đảo được bằng phép cùng loại: nhân với $c\ne0$ đảo bằng nhân với $1/c$; đổi chỗ đảo bằng đổi chỗ lại; thay $(i)$ bởi $(i)+c(k)$ với $k\ne i$ đảo bằng cách trừ đi $c(k)$. Vậy hai hệ có cùng tập nghiệm.
+\end{proof}
+Dùng ba phép này để đưa hệ về dạng bậc thang là \textbf{phương pháp khử Gauss} (Gaussian elimination). Dạng ma trận của quá trình khử là phân tích $LU$ (LU factorization).
+
+\subsection{Dạng bậc thang}
+\begin{dinhnghia}{hệ bậc thang}
+\emph{Hệ số dẫn} của một phương trình là hệ số khác $0$ đầu tiên tính từ trái sang. Hệ có dạng bậc thang nếu hệ số dẫn của mỗi phương trình nằm bên phải hệ số dẫn của tất cả các phương trình phía trên (các phương trình $0=\ldots$ nằm dưới cùng).
+\end{dinhnghia}
+Khi khử, gặp một hàng của ma trận hệ số mở rộng:
+\begin{itemize}
+\item $0\ 0\ \dots\ 0\mid 0$: phương trình $0=0$ là thừa, bỏ đi.
+\item $0\ 0\ \dots\ 0\mid c$ với $c\ne0$: phương trình $0=c$ sai, hệ vô nghiệm.
+\end{itemize}
+
+\begin{ketqua}
+Sau khi bỏ các phương trình thừa và hệ không có dòng vô nghiệm:
+\begin{itemize}[nosep]
+\item \textbf{$n$ phương trình, $n$ ẩn dạng tam giác} với $a_{11},a_{22},\dots,a_{nn}$ đều khác $0$: nghiệm duy nhất.
+\item \textbf{$m$ phương trình, $n$ ẩn bậc thang, $m<n$}: giữ $m$ ẩn chính (ẩn ứng với hệ số dẫn) ở vế trái, $n-m$ ẩn còn lại là ẩn tự do; hệ có vô số nghiệm.
+\end{itemize}
+\end{ketqua}
+\begin{proof}
+Hệ tam giác có phương trình cuối $a_{nn}x_n=b_n$, do $a_{nn}\ne0$ nên $x_n=b_n/a_{nn}$. Giả sử đã biết duy nhất $x_{i+1},\dots,x_n$. Phương trình thứ $i$ cho
+\[x_i=\frac{1}{a_{ii}}\Big(b_i-\sum_{j=i+1}^{n}a_{ij}x_j\Big),\]
+xác định duy nhất vì $a_{ii}\ne0$. Lặp lại đến $i=1$ (thế ngược). Với $m<n$: chuyển các ẩn tự do sang vế phải; với mỗi giá trị của chúng ta được một hệ tam giác $m\times m$ có hệ số chéo khác $0$, nên có đúng một nghiệm. Có vô số cách chọn ẩn tự do nên hệ có vô số nghiệm.
+\end{proof}
+
+\begin{vd} Giải hệ $\begin{cases}3x+4y+5z=2\quad(1)\\2x-y+3z=6\quad(2)\end{cases}$\end{vd}
+\begin{giai}
+Khử $x$ ở (2): lấy $3\times(2)-2\times(1)$:
+\[(6x-3y+9z)-(6x+8y+10z)=18-4\ \Longrightarrow\ -11y-z=14 .\]
+Hệ bậc thang: $3x+4y+5z=2,\ -11y-z=14$. Chọn $y$ tự do: $z=-14-11y$. Thế vào (1):
+\[3x=2-4y-5(-14-11y)=72+51y\ \Longrightarrow\ x=24+17y.\]
+Tập nghiệm: $\{(24+17y,\;y,\;-14-11y): y\in\R\}$.
+
+Kiểm tra (2): $2(24+17y)-y+3(-14-11y)=48-42+(34-1-33)y=6$.
+\end{giai}
+
+\section{Ma trận}
+\begin{dinhnghia}{ma trận}
+Ma trận (matrix, số nhiều matrices) cỡ $m\times n$ là bảng chữ nhật gồm $m$ hàng, $n$ cột, có $mn$ phần tử (entry): $A=(a_{ij})_{m\times n}$, trong đó $i$ là chỉ số hàng, $j$ là chỉ số cột.
+Hai ma trận bằng nhau nếu cùng cỡ và các phần tử tương ứng bằng nhau.
+\end{dinhnghia}
+\subsection{Phép cộng và nhân với một số}
+Chỉ cộng được hai ma trận cùng cỡ: $C=A+B$ với $c_{ij}=a_{ij}+b_{ij}$. Với số $\alpha$: $\alpha A=(\alpha a_{ij})_{m\times n}$.
+\begin{ketqua}
+$A+B=B+A$; $(A+B)+C=A+(B+C)$; $A+O=O+A=A$ ($O_{m\times n}$ gồm toàn số $0$);
+$A+(-A)=O$ với $-A=(-a_{ij})$.\\
+$1A=A$; $0A=O$; $(-1)A=-A$; $\alpha A+\beta A=(\alpha+\beta)A$; $\alpha A+\alpha B=\alpha(A+B)$; $\alpha(\beta A)=(\alpha\beta)A$.
+\end{ketqua}
+\begin{proof}
+Mọi đẳng thức đều so sánh phần tử ở vị trí $(i,j)$ và dùng tính chất của số thực. Ví dụ $(\alpha+\beta)a_{ij}=\alpha a_{ij}+\beta a_{ij}$ và $\alpha(a_{ij}+b_{ij})=\alpha a_{ij}+\alpha b_{ij}$.
+\end{proof}
+
+\subsection{Phép nhân ma trận (hàng $\times$ cột)}
+Tích $AB$ xác định khi số cột của $A$ bằng số hàng của $B$. Nếu $A$ cỡ $m\times n$, $B$ cỡ $n\times p$ thì $C=AB$ cỡ $m\times p$ với
+\[c_{ij}=(\text{hàng $i$ của $A$})\times(\text{cột $j$ của $B$})=\sum_{k=1}^{n}a_{ik}b_{kj}.\]
+Một hàng nhân một cột cho một số: $(a_{11}\ \dots\ a_{1n})\begin{pmatrix}b_{11}\\ \vdots\\ b_{n1}\end{pmatrix}=\sum_{k=1}^n a_{1k}b_{k1}$.
+
+\begin{ketqua}[Nhìn theo cột]
+Viết $A=[A_1|A_2|\dots|A_n]$ ($A_k$ là cột thứ $k$), $b=(b_1,\dots,b_n)\T$, $B=[B_1|\dots|B_p]$. Khi đó
+\[Ab=b_1A_1+b_2A_2+\dots+b_nA_n,\qquad AB=[AB_1|AB_2|\dots|AB_p].\]
+\end{ketqua}
+\begin{proof}
+Phần tử thứ $i$ của $Ab$ là $\sum_k a_{ik}b_k$, đúng bằng phần tử thứ $i$ của $\sum_k b_kA_k$ vì phần tử thứ $i$ của $A_k$ là $a_{ik}$. Cột $j$ của $AB$ có phần tử thứ $i$ là $\sum_k a_{ik}b_{kj}$, đúng bằng phần tử thứ $i$ của $AB_j$.
+\end{proof}
+
+\begin{vd} Tính $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}1\\-2\end{pmatrix}$ bằng hai cách.\end{vd}
+\begin{giai}
+Hàng nhân cột: $\begin{pmatrix}1\cdot1+2\cdot(-2)\\3\cdot1+4\cdot(-2)\end{pmatrix}=\begin{pmatrix}-3\\-5\end{pmatrix}$.
+Theo cột: $1\begin{pmatrix}1\\3\end{pmatrix}+(-2)\begin{pmatrix}2\\4\end{pmatrix}=\begin{pmatrix}-3\\-5\end{pmatrix}$.
+\end{giai}
+
+\begin{vd} Tính $\begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}3&0&1\\-2&4&5\end{pmatrix}$.\end{vd}
+\begin{giai}
+Cỡ $2\times2$ nhân $2\times3$ được ma trận $2\times3$:
+\[\begin{pmatrix}1\cdot3+2(-2)&1\cdot0+2\cdot4&1\cdot1+2\cdot5\\3\cdot3+4(-2)&3\cdot0+4\cdot4&3\cdot1+4\cdot5\end{pmatrix}=\begin{pmatrix}-1&8&11\\1&16&23\end{pmatrix}.\]
+\end{giai}
+
+\begin{vd} Tính $\begin{pmatrix}1\\2\end{pmatrix}(1\ 2\ 3\ 4)$ và nhận xét.\end{vd}
+\begin{giai}
+Cỡ $2\times1$ nhân $1\times4$ được $2\times4$: $\begin{pmatrix}1&2&3&4\\2&4&6&8\end{pmatrix}$.
+Hàng $2$ bằng $2$ lần hàng $1$ (các hàng tỉ lệ theo ma trận cột); cột $k$ bằng $k$ lần cột $1$ (các cột tỉ lệ theo ma trận hàng). Ma trận có hạng bằng $1$.
+\end{giai}
+
+\subsection{Ma trận đường chéo, ma trận đơn vị}
+Ma trận đường chéo là ma trận vuông có $a_{ij}=0$ khi $i\ne j$ (đường chéo chính: diagonal).
+Ma trận đơn vị $I_n$ (identity; còn ký hiệu $E$, từ \emph{Einheit}) là ma trận đường chéo cấp $n$ có mọi phần tử chéo bằng $1$:
+\[I_1=(1),\quad I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad I_n=\begin{pmatrix}1&\cdots&0\\\vdots&\ddots&\vdots\\0&\cdots&1\end{pmatrix}.\]
+
+\subsection{Tính chất của phép nhân}
+\begin{ketqua}
+\begin{enumerate}[nosep]
+\item Nói chung $AB\ne BA$ (không giao hoán): có thể chỉ nhân được theo một chiều; nhân được hai chiều nhưng hai kết quả khác cỡ; hoặc cùng cỡ nhưng khác nhau.
+\item Kết hợp: $(AB)C=A(BC)$.
+\item $A_{m\times n}I_n=A$, $I_mA_{m\times n}=A$.
+\item $A_{m\times n}O_{n\times p}=O_{m\times p}$, $O_{q\times m}A_{m\times n}=O_{q\times n}$.
+\end{enumerate}
+\end{ketqua}
+\begin{proof}
+(1) Ví dụ $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$: $AB=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ còn $BA=\begin{pmatrix}0&0\\0&1\end{pmatrix}$.
+
+(2) Phần tử $(i,j)$ của $(AB)C$ là $\sum_l\big(\sum_k a_{ik}b_{kl}\big)c_{lj}=\sum_k a_{ik}\big(\sum_l b_{kl}c_{lj}\big)$ (đổi thứ tự hai tổng hữu hạn), đó là phần tử $(i,j)$ của $A(BC)$.
+
+(3) Cột $j$ của $I_n$ có số $1$ ở vị trí $j$, còn lại bằng $0$, nên theo công thức nhìn theo cột, $A$ nhân cột đó bằng $A_j$. Vậy $AI_n=[A_1|\dots|A_n]=A$. Phần tử $(i,j)$ của $I_mA$ là $\sum_k\delta_{ik}a_{kj}=a_{ij}$, với $\delta_{ik}=1$ khi $i=k$ và $0$ khi $i\ne k$.
+
+(4) Mỗi phần tử của tích là tổng các tích có một thừa số bằng $0$.
+\end{proof}
+
+\subsection{Ma trận chuyển vị}
+\begin{dinhnghia}{chuyển vị}
+Chuyển vị của $A_{m\times n}$ là ma trận $B_{n\times m}$ với $b_{ij}=a_{ji}$, ký hiệu $A\T$ (hoặc $A^t$, $A'$). Hàng $i$ của $A\T$ là cột $i$ của $A$ viết nằm ngang.
+\end{dinhnghia}
+\begin{vd} Tìm $A\T$ với $A=\begin{pmatrix}1&2\\3&4\\5&6\end{pmatrix}$.\end{vd}
+\begin{giai} Cột $1$, cột $2$ của $A$ thành hàng $1$, hàng $2$: $A\T=\begin{pmatrix}1&3&5\\2&4&6\end{pmatrix}$.\end{giai}
+\begin{ketqua}
+$(A\T)\T=A$;\quad $(AB)\T=B\T A\T$;\quad $(ABCD)\T=D\T C\T B\T A\T$.
+\end{ketqua}
+\begin{proof}
+Phần tử $(i,j)$ của $(A\T)\T$ là phần tử $(j,i)$ của $A\T$, tức $a_{ij}$.
+Phần tử $(i,j)$ của $(AB)\T$ là phần tử $(j,i)$ của $AB$: $\sum_k a_{jk}b_{ki}$. Phần tử $(i,j)$ của $B\T A\T$ là $\sum_k (B\T)_{ik}(A\T)_{kj}=\sum_k b_{ki}a_{jk}$. Hai tổng bằng nhau. Áp dụng liên tiếp: $(ABCD)\T=D\T(ABC)\T=D\T C\T(AB)\T=D\T C\T B\T A\T$.
+\end{proof}
+
+\section{Ma trận nghịch đảo}
+\subsection{Đếm số phép tính (flops)}
+Gọi $A,B$ là hai ma trận cột cỡ $n\times1$ thì $A\T B$ là một số.
+\begin{ketqua}
+\begin{itemize}[nosep]
+\item Một hàng nhân một cột: $2n-1$ flops.
+\item $A_{n\times n}$ nhân $B_{n\times1}$: $(2n-1)n$ flops.
+\item $A_{n\times n}$ nhân $B_{n\times n}$: $n(2n^2-n)=2n^3-n^2$ flops.
+\end{itemize}
+\end{ketqua}
+\begin{proof}
+$\sum_{k=1}^n a_kb_k$ cần $n$ phép nhân và $n-1$ phép cộng, tổng $2n-1$. Tích ma trận với cột gồm $n$ tích hàng--cột: $n(2n-1)=2n^2-n$. Tích hai ma trận vuông gồm $n$ tích ma trận với cột: $n(2n^2-n)=2n^3-n^2$. Ví dụ $n=2$: $12$ flops ($8$ nhân, $4$ cộng).
+\end{proof}
+
+\subsection{Định nghĩa}
+\begin{dinhnghia}{khả nghịch}
+Cho $A$ vuông cấp $n$. Nếu có ma trận $B$ sao cho $AB=BA=I_n$ thì $A$ gọi là \emph{khả nghịch} (invertible), $B$ gọi là \emph{nghịch đảo} (inverse) của $A$, ký hiệu $A^{-1}$. Khi đó $A,B$ vuông cùng cấp.
+\end{dinhnghia}
+Nghịch đảo chỉ xét cho ma trận vuông, nhưng không phải ma trận vuông nào cũng có nghịch đảo (ví dụ $O$: $OB=O\ne I$).
+
+Nghịch đảo nếu có là duy nhất: nếu $B,B'$ đều là nghịch đảo của $A$ thì $B=BI=B(AB')=(BA)B'=IB'=B'$.
+
+\begin{ketqua}
+Nếu $A$ khả nghịch thì hệ $Ax=b$ có nghiệm duy nhất $x=A^{-1}b$.
+\end{ketqua}
+\begin{proof}
+Từ $Ax=b$, nhân trái với $A^{-1}$: $A^{-1}Ax=A^{-1}b$, tức $x=A^{-1}b$. Ngược lại $A(A^{-1}b)=Ib=b$.
+\end{proof}
+
+\subsection{Giải nhiều hệ cùng ma trận; phương pháp Gauss--Jordan}
+Ba hệ $Ax=b$, $Ay=c$, $Az=d$ gộp thành $A[x|y|z]=[b|c|d]$, và được giải cùng lúc bằng cách khử trên ma trận mở rộng $[A|b|c|d]$.
+
+Gọi $B=[B_1|\dots|B_n]$ là nghịch đảo của $A$ và $e_j$ là cột thứ $j$ của $I_n$. Từ $AB=I_n$:
+\[AB_1=e_1=\begin{pmatrix}1\\0\\\vdots\\0\end{pmatrix},\quad AB_2=e_2=\begin{pmatrix}0\\1\\\vdots\\0\end{pmatrix},\quad\dots,\quad AB_n=e_n=\begin{pmatrix}0\\0\\\vdots\\1\end{pmatrix}.\]
+Đó là $n$ hệ khác vế phải, cùng ma trận $A$.
+\begin{ketqua}[Gauss--Jordan]
+Biến đổi theo hàng $[A\,|\,e_1|e_2|\dots|e_n]=[A\,|\,I]\ \longrightarrow\ [I\,|\,A^{-1}]$.
+\end{ketqua}
+\begin{vd} Tìm nghịch đảo của $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$.\end{vd}
+\begin{giai}
+Ký hiệu $H_1,H_2$ là hai hàng.
+\[\left(\begin{array}{cc|cc}1&2&1&0\\3&4&0&1\end{array}\right)
+\xrightarrow{H_2-3H_1}\left(\begin{array}{cc|cc}1&2&1&0\\0&-2&-3&1\end{array}\right)
+\xrightarrow{-\frac12H_2}\left(\begin{array}{cc|cc}1&2&1&0\\0&1&\frac32&-\frac12\end{array}\right)\]
+\[\xrightarrow{H_1-2H_2}\left(\begin{array}{cc|cc}1&0&-2&1\\0&1&\frac32&-\frac12\end{array}\right),
+\qquad A^{-1}=\begin{pmatrix}-2&1\\\frac32&-\frac12\end{pmatrix}.\]
+Thử: $AA^{-1}=\begin{pmatrix}-2+3&1-1\\-6+6&3-2\end{pmatrix}=I_2$.
+\end{giai}
