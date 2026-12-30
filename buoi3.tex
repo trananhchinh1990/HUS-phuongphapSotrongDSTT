@@ -1,0 +1,242 @@
+\part*{Buổi 3 (26/12/2026). Hạng của ma trận và ánh xạ tuyến tính}
+\addcontentsline{toc}{part}{Buổi 3 (26/12/2026). Hạng của ma trận và ánh xạ tuyến tính}
+
+\section{Hạng của ma trận}
+\begin{dinhnghia}{hạng}
+Cho $A$ cỡ $m\times n$. Lấy ra $k$ hàng và $k$ cột ($k\le p=\min(m,n)$), các phần tử nằm ở giao của chúng tạo thành một \emph{ma trận con cấp $k$}; định thức của nó là \emph{định thức con cấp $k$}. Ma trận $m\times n$ có các định thức con cấp $1$ là chính các phần tử.
+\emph{Hạng} của $A$, ký hiệu $\rank A$, là cấp cao nhất của các định thức con khác $0$. Do đó $\rank A\le\min(m,n)$.
+\end{dinhnghia}
+
+\begin{ketqua}[Các phép biến đổi sơ cấp không đổi hạng]
+Các phép biến đổi sơ cấp là: đổi chỗ hai hàng (cột); nhân một hàng (cột) với số $c\ne0$; thay một hàng (cột) bằng tổng của nó với một bội của hàng (cột) khác. Chúng không làm thay đổi tính chất ``bằng $0$ hay khác $0$'' của các định thức con, nên không làm thay đổi hạng.
+\end{ketqua}
+\begin{proof}
+Xét phép cộng $c\times$ hàng $k$ vào hàng $i$ ($k\ne i$), $A\to A'$. Một định thức con cấp $s$ của $A'$:
+\begin{itemize}[nosep]
+\item không chứa hàng $i$: là định thức con của $A$;
+\item chứa cả hàng $i$ và hàng $k$: bằng chính định thức con đó của $A$ (tính chất 5 của định thức);
+\item chứa hàng $i$ mà không chứa hàng $k$: bằng định thức con của $A$ cộng $c$ lần một định thức mà hàng $i$ được thay bởi các phần tử của hàng $k$ (tính chất 6), định thức này bằng $\pm$ một định thức con cấp $s$ của $A$ (đổi chỗ các hàng).
+\end{itemize}
+Vậy nếu mọi định thức con cấp $s$ của $A$ bằng $0$ thì mọi định thức con cấp $s$ của $A'$ cũng bằng $0$, nên $\rank A'\le\rank A$. Phép biến đổi ngược (cộng $-c\times$ hàng $k$) đưa $A'$ về $A$ nên $\rank A\le\rank A'$. Hai phép còn lại làm định thức con đổi dấu hoặc nhân với $c\ne0$. Với cột chứng minh tương tự (hoặc dùng $\det M=\det M\T$).
+\end{proof}
+
+\textbf{Cách tìm hạng.} Dùng các phép biến đổi sơ cấp đưa ma trận về dạng bậc thang. Hạng bằng số hàng khác $0$ của ma trận bậc thang.
+\begin{proof}
+Giả sử dạng bậc thang có $r$ hàng khác $0$, hệ số dẫn của chúng ở các cột $j_1<\dots<j_r$. Định thức con lấy $r$ hàng đầu và các cột $j_1,\dots,j_r$ là ma trận tam giác trên với đường chéo là các hệ số dẫn, khác $0$, nên định thức khác $0$. Mọi định thức con cấp $>r$ chứa một hàng bằng $0$ nên bằng $0$. Vậy hạng bằng $r$.
+\end{proof}
+
+\begin{vd} Tìm hạng của $A=\begin{pmatrix}1&2&3&1&4&8\\4&5&6&2&5&6\\7&8&9&-1&0&3\end{pmatrix}$.\end{vd}
+\begin{giai}
+Ký hiệu $h_1,h_2,h_3$ là ba hàng. Lấy $h_2-4h_1$ và $h_3-7h_1$:
+\[\begin{pmatrix}1&2&3&1&4&8\\0&-3&-6&-2&-11&-26\\0&-6&-12&-8&-28&-53\end{pmatrix}.\]
+Lấy $h_3-2h_2$ (ví dụ cột 4: $-8-2(-2)=-4$; cột 6: $-53-2(-26)=-1$):
+\[\begin{pmatrix}1&2&3&1&4&8\\0&-3&-6&-2&-11&-26\\0&0&0&-4&-6&-1\end{pmatrix}.\]
+Có $3$ hàng khác $0$ nên $\rank A=3=\min(3,6)$.
+\end{giai}
+
+\begin{ketqua}
+\begin{itemize}[nosep]
+\item $\rank A\T=\rank A$.
+\item $\rank A$ = số cột độc lập tuyến tính lớn nhất của $A$ = số hàng độc lập tuyến tính lớn nhất của $A$.
+\end{itemize}
+\end{ketqua}
+\begin{proof}
+Mỗi định thức con của $A\T$ là định thức con của $A$ đã chuyển vị (định thức không đổi khi chuyển vị) và ngược lại, nên $\rank A\T=\rank A$.
+
+Số cột độc lập lớn nhất: các phép biến đổi hàng không đổi tập nghiệm của $Ax=\theta$, tức là không đổi các hệ thức phụ thuộc giữa các cột, nên không đổi số cột độc lập lớn nhất. Ở dạng bậc thang có $r$ hàng khác $0$, các cột chứa hệ số dẫn ($r$ cột) độc lập (hệ thuần nhất tam giác với đường chéo khác $0$ chỉ có nghiệm tầm thường), còn mỗi cột khác có các phần tử từ hàng $r+1$ trở xuống bằng $0$ nên là tổ hợp tuyến tính của $r$ cột đó. Vậy số cột độc lập lớn nhất bằng $r=\rank A$. Số hàng độc lập lớn nhất của $A$ là số cột độc lập lớn nhất của $A\T$, bằng $\rank A\T=\rank A$.
+\end{proof}
+
+\section{Tọa độ của vectơ trong một cơ sở}
+Cho $u_1,\dots,u_n\in V$.
+\begin{itemize}
+\item $\alpha_1u_1+\dots+\alpha_nu_n=\theta$ chỉ có nghiệm duy nhất $\alpha_1=\dots=\alpha_n=0$ (hệ phương trình với ẩn $\alpha_1,\dots,\alpha_n$) $\Longrightarrow$ $u_1,\dots,u_n$ độc lập tuyến tính.
+\item Nếu $E=\{u_1,\dots,u_n\}$ độc lập tuyến tính và $u=\alpha_1u_1+\dots+\alpha_nu_n$, thì
+$[u]_E=\begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}$ gọi là \emph{tọa độ} của $u$ trong $E$ (duy nhất vì $E$ độc lập tuyến tính).
+\item Khi $u_1,\dots,u_n\in\R^m$ ($n\le m$): $\alpha_1u_1+\dots+\alpha_nu_n=[u_1|u_2|\dots|u_n]\begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}=A\alpha$ với $A=[u_1|\dots|u_n]$.
+\end{itemize}
+\begin{ketqua}[Tìm tọa độ của $u$ trong $u_1,\dots,u_n$]
+Giải hệ $[u_1|u_2|\dots|u_n]\begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}=u$. Hệ có nghiệm duy nhất khi $u_1,\dots,u_n$ độc lập tuyến tính và $u\in\spn(u_1,\dots,u_n)$; hệ vô nghiệm khi $u\notin\spn(u_1,\dots,u_n)$. Nếu $u_1,\dots,u_n$ là cơ sở thì hệ luôn có nghiệm duy nhất.
+\end{ketqua}
+\textbf{Chú ý về tích của hai vectơ.} Cho $x\in\R^m$, $y\in\R^n$ với $m\ne n$. Khi đó $x\T y$ không tồn tại (cỡ $1\times m$ nhân $n\times1$ với $m\ne n$), nhưng $xy\T$ tồn tại, cỡ $m\times n$. Với $x\ne\theta$, $y\ne\theta$: các cột $y_1x,\dots,y_nx$ của $xy\T$ thuộc $\spn(x)$ và các hàng $x_1y\T,\dots,x_my\T$ thuộc $\spn(y\T)$, nên hạng của $xy\T$ bằng $1$.
+
+\begin{vd} Trong $M_{2\times2}$ có cơ sở chính tắc $E=\left\{\begin{pmatrix}1&0\\0&0\end{pmatrix},\begin{pmatrix}0&1\\0&0\end{pmatrix},\begin{pmatrix}0&0\\1&0\end{pmatrix},\begin{pmatrix}0&0\\0&1\end{pmatrix}\right\}$. Chứng minh
+$u_1=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $u_2=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $u_3=\begin{pmatrix}1&3\\5&7\end{pmatrix}$, $u_4=\begin{pmatrix}3&9\\0&0\end{pmatrix}$ là một cơ sở của $M_{2\times2}$.\end{vd}
+\begin{giai}
+Tọa độ trong $E$ (đọc theo thứ tự $a_{11},a_{12},a_{21},a_{22}$): $[u_1]_E=(1,2,3,4)\T$, $[u_2]_E=(1,1,0,2)\T$, $[u_3]_E=(1,3,5,7)\T$, $[u_4]_E=(3,9,0,0)\T$.
+Điều kiện $\alpha_1u_1+\dots+\alpha_4u_4=O$ là hệ
+\[\begin{cases}\alpha_1+\alpha_2+\alpha_3+3\alpha_4=0\\2\alpha_1+\alpha_2+3\alpha_3+9\alpha_4=0\\3\alpha_1+5\alpha_3=0\\4\alpha_1+2\alpha_2+7\alpha_3=0\end{cases}
+\quad\text{với ma trận hệ số}\quad
+M=\begin{pmatrix}1&1&1&3\\2&1&3&9\\3&0&5&0\\4&2&7&0\end{pmatrix}.\]
+Hệ chỉ có nghiệm tầm thường khi $\det M\ne0$. Biến đổi cột (không đổi định thức):
+$c_2-c_1\to c_2$, $c_3-c_1\to c_3$, $c_4-3c_1\to c_4$:
+\[\begin{pmatrix}1&0&0&0\\2&-1&1&3\\3&-3&2&-9\\4&-2&3&-12\end{pmatrix}\xrightarrow{c_3+c_2\to c_3,\ c_4+3c_2\to c_4}\begin{pmatrix}1&0&0&0\\2&-1&0&0\\3&-3&-1&-18\\4&-2&1&-18\end{pmatrix}\xrightarrow{c_4-18c_3\to c_4}\begin{pmatrix}1&0&0&0\\2&-1&0&0\\3&-3&-1&0\\4&-2&1&-36\end{pmatrix}.\]
+Ma trận cuối là tam giác dưới nên $\det M=1\cdot(-1)\cdot(-1)\cdot(-36)=-36\ne0$. Vậy $u_1,\dots,u_4$ độc lập tuyến tính. $\dim M_{2\times2}=4$ nên theo kết quả ``hệ độc lập có $n$ vectơ là cơ sở'', $\{u_1,\dots,u_4\}$ là cơ sở.
+\end{giai}
+
+\begin{vd} Trong $P_2=\{a_0+a_1x+a_2x^2:\ a_0,a_1,a_2\in\R\}$ có cơ sở $\{1,x,x^2\}$; tọa độ của $p=a_0\cdot1+a_1x+a_2x^2$ là $[p]_E=(a_0,a_1,a_2)\T$ (tính độc lập: $\alpha_0\cdot1+\alpha_1x+\alpha_2x^2=0$ với mọi $x$ thì $\alpha_0=\alpha_1=\alpha_2=0$).
+Hỏi $1,\ (1+x),\ (1+x)^2$ có là cơ sở? Nếu có, tìm tọa độ của $x^2-3x+8$.\end{vd}
+\begin{giai}
+Tọa độ trong $\{1,x,x^2\}$: $1\to(1,0,0)\T$, $1+x\to(1,1,0)\T$, $(1+x)^2=1+2x+x^2\to(1,2,1)\T$. Ma trận $\begin{pmatrix}1&1&1\\0&1&2\\0&0&1\end{pmatrix}$ là tam giác trên, định thức $1\ne0$, nên $3$ cột độc lập, và vì $\dim P_2=3$ nên chúng là cơ sở.
+
+Tọa độ của $x^2-3x+8\to(8,-3,1)\T$: giải $\begin{pmatrix}1&1&1\\0&1&2\\0&0&1\end{pmatrix}\begin{pmatrix}\alpha_1\\\alpha_2\\\alpha_3\end{pmatrix}=\begin{pmatrix}8\\-3\\1\end{pmatrix}$.
+Từ dưới lên: $\alpha_3=1$; $\alpha_2=-3-2\alpha_3=-5$; $\alpha_1=8-\alpha_2-\alpha_3=12$. Vậy
+\[x^2-3x+8=12-5(1+x)+(1+x)^2.\]
+Thử: $12-5-5x+1+2x+x^2=8-3x+x^2$.
+\end{giai}
+
+\section{Ánh xạ tuyến tính}
+\begin{dinhnghia}{ánh xạ tuyến tính}
+Cho $U,V$ là các không gian vectơ trên $K$. Ánh xạ $T:U\to V$ gọi là ánh xạ tuyến tính (axtt) nếu với mọi $u,u_1,u_2\in U$, $\alpha,\alpha_1,\alpha_2\in K$:
+\[T(u_1+u_2)=T(u_1)+T(u_2),\qquad T(\alpha u)=\alpha T(u).\]
+Hai điều kiện tương đương với $T(\alpha_1u_1+\alpha_2u_2)=\alpha_1T(u_1)+\alpha_2T(u_2)$.
+\end{dinhnghia}
+\begin{proof}[Chứng minh tương đương]
+Từ hai điều kiện đầu: $T(\alpha_1u_1+\alpha_2u_2)=T(\alpha_1u_1)+T(\alpha_2u_2)=\alpha_1T(u_1)+\alpha_2T(u_2)$. Ngược lại, lấy $\alpha_1=\alpha_2=1$ được điều kiện cộng, lấy $\alpha_2=0$ được điều kiện nhân.
+\end{proof}
+Ghi chú về $\R$ như không gian vectơ: $\R$ là $\Q$-không gian vectơ và $\R$-không gian vectơ; $\R$ là $\R$-không gian vectơ $1$ chiều với cơ sở chính tắc $\{a\}$, $a\ne0$: mọi $x\in\R$ viết được $x=\frac{x}{a}\cdot a$, và $\alpha a=0\iff\alpha=0$ (vì $a\ne0$).
+
+\begin{vd} $U=V=\R$, $T(u)=au+b$ với $a\in\R$, $b\ne0$. Chứng minh $T$ không là axtt.\end{vd}
+\begin{giai}
+$T(u_1+u_2)=a(u_1+u_2)+b$, còn $T(u_1)+T(u_2)=au_1+au_2+2b=a(u_1+u_2)+2b$. Hai vế khác nhau vì $b\ne0$ (hiệu bằng $b$). Vậy $T$ không là axtt. (Cũng có thể thấy $T(0)=b\ne0$, trong khi axtt luôn có $T(\theta)=\theta$.)
+\end{giai}
+
+\begin{vd} $U=\R^3$, $V=\R^2$, $A\in M_{2\times3}$, $Tu=Au$ là axtt từ $\R^3\to\R^2$.\end{vd}
+\begin{giai}
+$T(u_1+u_2)=A(u_1+u_2)=Au_1+Au_2$ và $T(\alpha u)=A(\alpha u)=\alpha Au$ (tính chất của phép nhân ma trận).
+\end{giai}
+\textbf{Tổng quát:} $T:\R^m\to\R^n$, $Tu=Au$ với $A\in M_{n\times m}$ là axtt.
+
+\begin{vd} $T:\R^4\to\R^2$, $T\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}=\begin{pmatrix}x_1+x_2-x_3+3x_4\\2x_3+5x_4\end{pmatrix}$. Chứng minh $T$ là axtt.\end{vd}
+\begin{giai}
+Viết $T(x)=\begin{pmatrix}1&1&-1&3\\0&0&2&5\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}$, dạng $Ax$ nên $T$ là axtt. Kiểm tra trực tiếp: với $y=(y_1,y_2,y_3,y_4)\T$,
+$T(x+y)=\big((x_1+y_1)+(x_2+y_2)-(x_3+y_3)+3(x_4+y_4),\ 2(x_3+y_3)+5(x_4+y_4)\big)=T(x)+T(y)$, và $T(\alpha x)=\alpha T(x)$ tương tự.
+\end{giai}
+
+\begin{vd}
+(a) $U=C^1[a,b]$, $V=C^0[a,b]$, $Tu=u'$ là axtt vì $(u_1+u_2)'=u_1'+u_2'$, $(\alpha u)'=\alpha u'$.\\
+(b) $U=C^0[a,b]$, $V=\R$, $Tu=\int_a^b u(x)\,dx$ là axtt vì tích phân cộng tính và nhân được hằng số.
+\end{vd}
+
+\section{Hạt nhân và ảnh}
+\begin{dinhnghia}{hạt nhân, ảnh}
+\[\Ker(T)=\{u\in U:\ Tu=\theta_V\}\subset U\quad(\text{không gian hạt nhân}),\]
+\[\Imm(T)=\{v\in V:\ v=Tu\ \text{với }u\text{ nào đó}\in U\}\subset V\quad(\text{không gian ảnh}).\]
+\end{dinhnghia}
+Nếu $T(u_1)=T(u_2)$ thì $T(u_1)-T(u_2)=T(u_1-u_2)=\theta_V$, tức $u_1-u_2\in\Ker(T)$.
+
+\begin{dl} Giả sử $\dim U=m<+\infty$. Khi đó
+\begin{enumerate}[nosep]
+\item $\Ker(T)$ là không gian con của $U$; $\Imm(T)$ là không gian con của $V$;
+\item $\dim(\Ker T)+\dim(\Imm T)=m$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+(1) \emph{Ker}: $T\theta_U=T(0\cdot\theta_U)=0\cdot T\theta_U=\theta_V$ nên $\theta_U\in\Ker T$. Nếu $u_1,u_2\in\Ker T$: $Tu_1=Tu_2=\theta_V$ nên $T(u_1+u_2)=Tu_1+Tu_2=\theta_V+\theta_V=\theta_V$ và $T(\alpha u_1)=\alpha Tu_1=\alpha\theta_V=\theta_V$. Vậy $u_1+u_2,\ \alpha u_1\in\Ker T$.
+\emph{Im}: $\theta_V=T\theta_U\in\Imm T$. Nếu $v_1=Tu_1$, $v_2=Tu_2$ thì $v_1+v_2=T(u_1+u_2)$ và $\alpha v_1=T(\alpha u_1)$ đều thuộc $\Imm T$.
+
+(2) Ta cần bổ đề: một hệ độc lập tuyến tính $u_1,\dots,u_k$ trong $U$ ($\dim U=m$) luôn bổ sung được thành cơ sở. Thật vậy, nếu hệ chưa sinh ra $U$, chọn $w\notin\spn(u_1,\dots,u_k)$; hệ $u_1,\dots,u_k,w$ vẫn độc lập (nếu $\sum\alpha_iu_i+\beta w=\theta$ với $\beta\ne0$ thì $w\in\spn(u_i)$, vô lý; còn $\beta=0$ thì mọi $\alpha_i=0$). Quá trình dừng sau tối đa $m-k$ bước vì một hệ độc lập trong $U$ có không quá $m$ vectơ.
+
+Lấy cơ sở $u_1,\dots,u_k$ của $\Ker T$ rồi bổ sung thành cơ sở $u_1,\dots,u_m$ của $U$. Ta chứng minh $Tu_{k+1},\dots,Tu_m$ là cơ sở của $\Imm T$, từ đó $\dim\Imm T=m-k$.
+\emph{Sinh:} với $v=Tu$, $u=\sum_{i=1}^m\alpha_iu_i$, ta có $v=\sum\alpha_iTu_i=\sum_{i>k}\alpha_iTu_i$ vì $Tu_i=\theta_V$ khi $i\le k$.
+\emph{Độc lập:} nếu $\sum_{i>k}\beta_iTu_i=\theta_V$ thì $T\big(\sum_{i>k}\beta_iu_i\big)=\theta_V$, nên $\sum_{i>k}\beta_iu_i\in\Ker T=\spn(u_1,\dots,u_k)$, tức $\sum_{i>k}\beta_iu_i=\sum_{i\le k}\gamma_iu_i$. Do $u_1,\dots,u_m$ độc lập nên mọi $\beta_i=0$.
+\end{proof}
+
+\subsection{Ma trận: $\Null(A)$ và $\Range(A)$}
+Cho $A_{m\times n}$:
+\[\Null(A)=\{x\in\R^n:\ Ax=\theta_m\},\qquad \Range(A)=\{y\in\R^m:\ y=Ax\text{ với }x\text{ nào đó}\in\R^n\}=\Col(A).\]
+Vì $Ax=x_1A_1+x_2A_2+\dots+x_nA_n$ nên $\Range(A)=\Col(A)=\spn(A_1,\dots,A_n)$ (không gian cột). Nếu $Tu=Au$ thì
+\[\Ker(T)=\Null(A),\qquad\Imm(T)=\Range(A).\]
+
+\subsection{Đơn cấu, toàn cấu, đẳng cấu}
+\begin{dinhnghia}{đơn cấu, toàn cấu, đẳng cấu}
+\begin{itemize}[nosep]
+\item \emph{Đơn cấu} (đơn ánh): axtt thoả $u_1\ne u_2\Rightarrow Tu_1\ne Tu_2$.
+\item \emph{Toàn cấu} (toàn ánh): axtt thoả $\Imm(T)=V$.
+\item \emph{Đẳng cấu}: axtt vừa đơn ánh vừa toàn ánh (song ánh).
+\end{itemize}
+\end{dinhnghia}
+\begin{ketqua}
+$T$ là đơn cấu $\iff\Ker(T)=\{\theta_U\}$. Khi đó $\dim V\ge\dim\Imm(T)=\dim U$. $T$ là toàn cấu thì $\dim\Imm(T)=\dim V$ (điều kiện cần).
+\end{ketqua}
+\begin{proof}
+Nếu $T$ đơn ánh và $Tu=\theta_V=T\theta_U$ thì $u=\theta_U$. Ngược lại, nếu $\Ker T=\{\theta_U\}$ và $Tu_1=Tu_2$ thì $T(u_1-u_2)=\theta_V$, nên $u_1=u_2$. Khi $\Ker T=\{\theta\}$, $\dim\Ker T=0$ nên $\dim\Imm T=\dim U$, và $\Imm T$ là không gian con của $V$ nên $\dim\Imm T\le\dim V$.
+\end{proof}
+
+\begin{vd} $A=\begin{pmatrix}1&2&3&4\\5&3&2&1\\0&1&4&3\end{pmatrix}$, $U=\R^4$, $V=\R^3$, $Tu=Au$. Tìm $\Ker(T)$, $\Imm(T)$.\end{vd}
+\begin{giai}
+$\Ker(T)$: giải $Au=\theta$. Lấy $h_2-5h_1$:
+$\begin{pmatrix}1&2&3&4\\0&-7&-13&-19\\0&1&4&3\end{pmatrix}$, rồi $h_2+7h_3$:
+$\begin{pmatrix}1&2&3&4\\0&0&15&2\\0&1&4&3\end{pmatrix}$, đổi chỗ $h_2,h_3$ được dạng bậc thang
+\[\begin{pmatrix}1&2&3&4\\0&1&4&3\\0&0&15&2\end{pmatrix}.\]
+Gọi $u=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\T$, $\alpha_4$ tự do. Từ $15\alpha_3+2\alpha_4=0$: $\alpha_3=-\frac{2}{15}\alpha_4$.
+Từ $\alpha_2+4\alpha_3+3\alpha_4=0$: $\alpha_2=-4\alpha_3-3\alpha_4=\frac{8}{15}\alpha_4-3\alpha_4=-\frac{37}{15}\alpha_4$.
+Từ $\alpha_1+2\alpha_2+3\alpha_3+4\alpha_4=0$: $\alpha_1=\frac{74}{15}\alpha_4+\frac{6}{15}\alpha_4-4\alpha_4=\frac{80-60}{15}\alpha_4=\frac43\alpha_4$.
+Vậy
+\[u=\alpha_4\begin{pmatrix}4/3\\-37/15\\-2/15\\1\end{pmatrix},\qquad\Null(A)=\Ker(T)=\spn\begin{pmatrix}4/3\\-37/15\\-2/15\\1\end{pmatrix}\ (\text{1 chiều}).\]
+Thử dòng 1 của $Au$: $\frac43-\frac{74}{15}-\frac{6}{15}+4=\frac{20-74-6+60}{15}=0$.
+
+$\Imm(T)$: theo định lý, $\dim\Imm T=4-\dim\Ker T=4-1=3=\dim V$, nên $\Imm(T)=\R^3$ và $T$ là toàn cấu. Một cơ sở của $\Imm T$ là $\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}$.
+\end{giai}
+
+\section{Ma trận của ánh xạ tuyến tính}
+Cho $E=\{e_1,\dots,e_m\}$ là cơ sở của $U$ ($\dim U=m$), $F=\{f_1,\dots,f_n\}$ là cơ sở của $V$ ($\dim V=n$). Với $u\in U$: $[u]_E\in\R^m$; với $v\in V$: $[v]_F\in\R^n$.
+
+\textbf{Quy ước hình thức} (mô phỏng phép nhân ma trận): $\alpha_1u_1+\dots+\alpha_nu_n=[u_1|u_2|\dots|u_n]\begin{pmatrix}\alpha_1\\\vdots\\\alpha_n\end{pmatrix}$.
+
+Các vectơ $Te_1,\dots,Te_m\in V$ là hệ sinh của $\Imm(T)$ (vì $u=\sum\alpha_ie_i$ thì $Tu=\sum\alpha_iTe_i$), và có $[Te_1]_F,\dots,[Te_m]_F\in\R^n$.
+\begin{dinhnghia}{ma trận của $T$ ứng với cặp cơ sở $(E,F)$}
+\[A=\big[\,[Te_1]_F\ \big|\ [Te_2]_F\ \big|\ \dots\ \big|\ [Te_m]_F\,\big]\in M_{n\times m}.\]
+\end{dinhnghia}
+\begin{ketqua}
+$[Tu]_F=A\,[u]_E$ với mọi $u\in U$.
+\end{ketqua}
+\begin{proof}
+Việc lấy tọa độ là tuyến tính: $[v+w]_F=[v]_F+[w]_F$, $[cv]_F=c[v]_F$ (do cách biểu diễn qua cơ sở là duy nhất). Nếu $[u]_E=(\alpha_1,\dots,\alpha_m)\T$ thì $u=\sum\alpha_ie_i$, $Tu=\sum\alpha_iTe_i$, nên
+\[[Tu]_F=\sum_i\alpha_i[Te_i]_F=\big[[Te_1]_F|\dots|[Te_m]_F\big]\begin{pmatrix}\alpha_1\\\vdots\\\alpha_m\end{pmatrix}=A[u]_E.\]
+\end{proof}
+
+\begin{vd} Tìm tọa độ của các cột của $B=\begin{pmatrix}1&3&0\\2&4&0\\1&3&1\end{pmatrix}$ trong cơ sở gồm các cột của $A=\begin{pmatrix}1&2&3\\0&3&4\\0&0&-1\end{pmatrix}$ ($\R^3$).\end{vd}
+\begin{giai}
+$A$ tam giác trên với $\det A=1\cdot3\cdot(-1)=-3\ne0$ nên $3$ cột là cơ sở. Tọa độ của các cột $w_1,w_2,w_3$ của $B$ là nghiệm $X$ của $AX=B$. Biến đổi $[A\,|\,B]\to[I\,|\,X]$:
+\[\left(\begin{array}{ccc|ccc}1&2&3&1&3&0\\0&3&4&2&4&0\\0&0&-1&1&3&1\end{array}\right)
+\xrightarrow{-h_3}\left(\begin{array}{ccc|ccc}1&2&3&1&3&0\\0&3&4&2&4&0\\0&0&1&-1&-3&-1\end{array}\right)\]
+\[\xrightarrow{h_2-4h_3,\ h_1-3h_3}\left(\begin{array}{ccc|ccc}1&2&0&4&12&3\\0&3&0&6&16&4\\0&0&1&-1&-3&-1\end{array}\right)
+\xrightarrow{\frac13h_2,\ h_1-2h_2}\left(\begin{array}{ccc|ccc}1&0&0&0&\frac43&\frac13\\0&1&0&2&\frac{16}3&\frac43\\0&0&1&-1&-3&-1\end{array}\right).\]
+Vậy $[w_1]=(0,2,-1)\T$, $[w_2]=(\frac43,\frac{16}3,-3)\T$, $[w_3]=(\frac13,\frac43,-1)\T$.
+Thử $w_1$: $0\cdot(1,0,0)+2(2,3,0)-(3,4,-1)=(1,2,1)$, đúng bằng cột 1 của $B$.
+\end{giai}
+
+\begin{dl} Giả sử $\{t_1,\dots,t_k\}$ là cơ sở của $\Null(A)$ và $\{w_1,\dots,w_r\}$ là cơ sở của $\Range(A)$, $k+r=m=\dim U$. Khi đó:
+\begin{itemize}[nosep]
+\item $\dim\Ker(T)=\dim\Null(A)$, $\dim\Imm(T)=\dim\Range(A)=\rank(A)$;
+\item $\{u_1,\dots,u_k\}$ với $[u_i]_E=t_i$, tức $u_i=[e_1|\dots|e_m]\,t_i$, là cơ sở của $\Ker(T)$;
+\item $\{v_1,\dots,v_r\}$ với $[v_i]_F=w_i$ là cơ sở của $\Imm(T)$.
+\end{itemize}\end{dl}
+\begin{proof}
+Vì $[Tu]_F=A[u]_E$ và việc lấy tọa độ là song ánh tuyến tính giữa $U$ và $\R^m$ (hay $V$ và $\R^n$): $Tu=\theta\iff A[u]_E=\theta\iff[u]_E\in\Null(A)$. Do đó $u\in\Ker T$ khi và chỉ khi tọa độ của nó thuộc $\Null(A)$; tọa độ biến cơ sở thành cơ sở, nên $u_i$ (với $[u_i]_E=t_i$) là cơ sở của $\Ker T$. Tương tự, $v=Tu\iff[v]_F=A[u]_E$, nên $[v]_F$ chạy khắp $\Range(A)$ khi $v$ chạy khắp $\Imm T$; do đó $v_i$ với $[v_i]_F=w_i$ là cơ sở của $\Imm T$. Cuối cùng $k+r=m$ là định lý số chiều đã chứng minh ở trên.
+\end{proof}
+
+\begin{vd} $U=P_2$, $E=\{x(x-1),\ x(x-2),\ (x-1)(x-2)\}$, $V=P_3$ với cơ sở $F=\{1,x,x^2,x^3\}$, $T$ có ma trận $A_{4\times3}$ ứng với $(E,F)$ với $\Null(A)$ có cơ sở $(1,3,1)\T$ và $\Range(A)$ có cơ sở $(1,2,2,0)\T$, $(1,1,1,1)\T$. Tìm cơ sở của $\Ker(T)$ và $\Imm(T)$.\end{vd}
+\begin{giai}
+\emph{$E$ là cơ sở của $P_2$:} nếu $\alpha_1x(x-1)+\alpha_2x(x-2)+\alpha_3(x-1)(x-2)=0$ với mọi $x$: $x=0$ cho $2\alpha_3=0$; $x=1$ cho $-\alpha_2=0$; $x=2$ cho $2\alpha_1=0$. Vậy độc lập, và $\dim P_2=3$ nên là cơ sở.
+
+\emph{$\Ker T$:} vectơ $(1,3,1)\T$ là tọa độ trong $E$, nên cơ sở của $\Ker T$ là
+\[x(x-1)+3x(x-2)+(x-1)(x-2)=5x^2-10x+2.\]
+\emph{$\Imm T$:} cơ sở là $w_1=1+2x+2x^2+0x^3$, $w_2=1+x+x^2+x^3$.
+Kiểm tra số chiều: $1+2=3=\dim U$.
+\end{giai}
+
+\section{Tự đồng cấu}
+Trường hợp $U=V$ (tự đồng cấu), $m=n$, $A$ vuông cấp $n$.
+\begin{ketqua}
+Các mệnh đề sau tương đương:
+\begin{itemize}[nosep]
+\item $A$ khả nghịch;\quad $T$ là đơn cấu;\quad $T$ là toàn cấu;\quad $T$ là đẳng cấu;\quad $\Ker(T)=\{\theta\}$.
+\end{itemize}
+Nếu $\dim U=\dim V$ thì tồn tại một đẳng cấu $U\to V$.
+\end{ketqua}
+\begin{proof}
+Đơn cấu $\iff\Ker T=\{\theta\}\iff\dim\Null(A)=0\iff\rank A=n$ (vì $\dim\Null A+\rank A=n$). $T$ toàn cấu $\iff\dim\Range(A)=n\iff\rank A=n$. Mà $\rank A=n$ khi và chỉ khi định thức cấp $n$ duy nhất, $|A|$, khác $0$, tức $A$ khả nghịch (điều kiện cần và đủ đã học). Đẳng cấu = đơn cấu và toàn cấu nên cũng tương đương.
+
+Nếu $\dim U=\dim V=n$ với cơ sở $e_1,\dots,e_n$ của $U$ và $f_1,\dots,f_n$ của $V$, định nghĩa $T\big(\sum\alpha_ie_i\big)=\sum\alpha_if_i$. $T$ là axtt (tọa độ duy nhất, cộng và nhân số theo từng thành phần), $\Ker T=\{\theta\}$ vì $\sum\alpha_if_i=\theta$ suy ra mọi $\alpha_i=0$, và $\Imm T=V$ vì $f_i$ là hệ sinh. Vậy $T$ là đẳng cấu.
+\end{proof}
