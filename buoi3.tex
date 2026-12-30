@@ -165,18 +165,18 @@ Nếu $T$ đơn ánh và $Tu=\theta_V=T\theta_U$ thì $u=\theta_U$. Ngược l�
 \begin{vd} $A=\begin{pmatrix}1&2&3&4\\5&3&2&1\\0&1&4&3\end{pmatrix}$, $U=\R^4$, $V=\R^3$, $Tu=Au$. Tìm $\Ker(T)$, $\Imm(T)$.\end{vd}
 \begin{giai}
 $\Ker(T)$: giải $Au=\theta$. Lấy $h_2-5h_1$:
-$\begin{pmatrix}1&2&3&4\\0&-7&-13&-19\\0&1&4&3\end{pmatrix}$, rồi $h_2+7h_3$:
-$\begin{pmatrix}1&2&3&4\\0&0&15&2\\0&1&4&3\end{pmatrix}$, đổi chỗ $h_2,h_3$ được dạng bậc thang
-\[\begin{pmatrix}1&2&3&4\\0&1&4&3\\0&0&15&2\end{pmatrix}.\]
-Gọi $u=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\T$, $\alpha_4$ tự do. Từ $15\alpha_3+2\alpha_4=0$: $\alpha_3=-\frac{2}{15}\alpha_4$.
-Từ $\alpha_2+4\alpha_3+3\alpha_4=0$: $\alpha_2=-4\alpha_3-3\alpha_4=\frac{8}{15}\alpha_4-3\alpha_4=-\frac{37}{15}\alpha_4$.
-Từ $\alpha_1+2\alpha_2+3\alpha_3+4\alpha_4=0$: $\alpha_1=\frac{74}{15}\alpha_4+\frac{6}{15}\alpha_4-4\alpha_4=\frac{80-60}{15}\alpha_4=\frac43\alpha_4$.
+$\begin{pmatrix}1&2&3&4\\0&-7&-13&-19\\0&1&4&3\end{pmatrix}$, rồi thay $h_3$ bởi $h_2+7h_3$:
+\[\begin{pmatrix}1&2&3&4\\0&-7&-13&-19\\0&0&15&2\end{pmatrix}.\]
+Gọi $u=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\T$, $\alpha_4$ tự do. Từ hàng 3: $15\alpha_3+2\alpha_4=0$, nên $\alpha_3=-\frac{2}{15}\alpha_4$.
+Từ hàng 2: $\alpha_2=-\frac17(19\alpha_4+13\alpha_3)=-\frac{19}{7}\alpha_4+\frac{26}{105}\alpha_4=-\frac{259}{105}\alpha_4$.
+Từ hàng 1: $\alpha_1=-2\alpha_2-3\alpha_3-4\alpha_4=\frac{518}{105}\alpha_4+\frac{6}{15}\alpha_4-4\alpha_4=\frac{518+42-420}{105}\alpha_4=\frac{140}{105}\alpha_4=\frac43\alpha_4$.
 Vậy
-\[u=\alpha_4\begin{pmatrix}4/3\\-37/15\\-2/15\\1\end{pmatrix},\qquad\Null(A)=\Ker(T)=\spn\begin{pmatrix}4/3\\-37/15\\-2/15\\1\end{pmatrix}\ (\text{1 chiều}).\]
-Thử dòng 1 của $Au$: $\frac43-\frac{74}{15}-\frac{6}{15}+4=\frac{20-74-6+60}{15}=0$.
+\[u=\begin{pmatrix}\frac43\alpha_4\\-\frac{259}{105}\alpha_4\\-\frac2{15}\alpha_4\\\alpha_4\end{pmatrix}=\alpha_4\begin{pmatrix}\frac43\\-\frac{259}{105}\\-\frac2{15}\\1\end{pmatrix}\ \Rightarrow\ \Null(A)=\Ker(T)=\spn\begin{pmatrix}\frac43\\-\frac{259}{105}\\-\frac2{15}\\1\end{pmatrix}\quad(1\text{ chiều}).\]
+$\Imm(T)$: $\dim\Imm(T)=4-\dim\Ker(T)=3=\dim V$, nên $\Imm(T)=\R^3$ và $T$ là toàn cấu. Một cơ sở của $\Imm(T)$ là $\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}$.
 
-$\Imm(T)$: theo định lý, $\dim\Imm T=4-\dim\Ker T=4-1=3=\dim V$, nên $\Imm(T)=\R^3$ và $T$ là toàn cấu. Một cơ sở của $\Imm T$ là $\begin{pmatrix}1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}$.
+Giả sử ta chưa biết $\dim\Ker(T)=1$: $\Imm(T)=\Range(A)=\Col(A)=\spn(A_1,A_2,A_3,A_4)$. Dạng bậc thang ở trên có $3$ hàng khác $0$ nên $\rank A=3$, tức $\dim\Imm(T)=3$, cùng kết quả.
 \end{giai}
+\begin{vd} Tập các vectơ $\begin{pmatrix}\alpha_3+2\alpha_4\\2\alpha_3-\alpha_4\\\alpha_3\\\alpha_4\end{pmatrix}=\alpha_3\begin{pmatrix}1\\2\\1\\0\end{pmatrix}+\alpha_4\begin{pmatrix}2\\-1\\0\\1\end{pmatrix}$ là không gian sinh bởi hai vectơ độc lập (xét hai thành phần cuối: $\alpha_3,\alpha_4$ đều phải bằng $0$ khi tổ hợp bằng $\theta$), nên có $2$ chiều.\end{vd}
 
 \section{Ma trận của ánh xạ tuyến tính}
 Cho $E=\{e_1,\dots,e_m\}$ là cơ sở của $U$ ($\dim U=m$), $F=\{f_1,\dots,f_n\}$ là cơ sở của $V$ ($\dim V=n$). Với $u\in U$: $[u]_E\in\R^m$; với $v\in V$: $[v]_F\in\R^n$.
@@ -195,15 +195,15 @@ Việc lấy tọa độ là tuyến tính: $[v+w]_F=[v]_F+[w]_F$, $[cv]_F=c[v]_
 \[[Tu]_F=\sum_i\alpha_i[Te_i]_F=\big[[Te_1]_F|\dots|[Te_m]_F\big]\begin{pmatrix}\alpha_1\\\vdots\\\alpha_m\end{pmatrix}=A[u]_E.\]
 \end{proof}
 
-\begin{vd} Tìm tọa độ của các cột của $B=\begin{pmatrix}1&3&0\\2&4&0\\1&3&1\end{pmatrix}$ trong cơ sở gồm các cột của $A=\begin{pmatrix}1&2&3\\0&3&4\\0&0&-1\end{pmatrix}$ ($\R^3$).\end{vd}
+\begin{vd} Tìm tọa độ của các cột của $B=\begin{pmatrix}1&3&0\\2&4&0\\1&3&1\end{pmatrix}$ trong cơ sở gồm các cột của $A=\begin{pmatrix}1&2&3\\0&3&4\\0&0&-2\end{pmatrix}$ ($\R^3$).\end{vd}
 \begin{giai}
-$A$ tam giác trên với $\det A=1\cdot3\cdot(-1)=-3\ne0$ nên $3$ cột là cơ sở. Tọa độ của các cột $w_1,w_2,w_3$ của $B$ là nghiệm $X$ của $AX=B$. Biến đổi $[A\,|\,B]\to[I\,|\,X]$:
-\[\left(\begin{array}{ccc|ccc}1&2&3&1&3&0\\0&3&4&2&4&0\\0&0&-1&1&3&1\end{array}\right)
-\xrightarrow{-h_3}\left(\begin{array}{ccc|ccc}1&2&3&1&3&0\\0&3&4&2&4&0\\0&0&1&-1&-3&-1\end{array}\right)\]
-\[\xrightarrow{h_2-4h_3,\ h_1-3h_3}\left(\begin{array}{ccc|ccc}1&2&0&4&12&3\\0&3&0&6&16&4\\0&0&1&-1&-3&-1\end{array}\right)
-\xrightarrow{\frac13h_2,\ h_1-2h_2}\left(\begin{array}{ccc|ccc}1&0&0&0&\frac43&\frac13\\0&1&0&2&\frac{16}3&\frac43\\0&0&1&-1&-3&-1\end{array}\right).\]
-Vậy $[w_1]=(0,2,-1)\T$, $[w_2]=(\frac43,\frac{16}3,-3)\T$, $[w_3]=(\frac13,\frac43,-1)\T$.
-Thử $w_1$: $0\cdot(1,0,0)+2(2,3,0)-(3,4,-1)=(1,2,1)$, đúng bằng cột 1 của $B$.
+$A$ tam giác trên với $\det A=1\cdot3\cdot(-2)=-6\ne0$ nên $3$ cột của $A$ là cơ sở của $\R^3$. Tọa độ của các cột $w_1,w_2,w_3$ của $B$ là nghiệm $X$ của $AX=B$. Biến đổi $[A\,|\,B]\to[I\,|\,X]$:
+\[\left(\begin{array}{ccc|ccc}1&2&3&1&3&0\\0&3&4&2&4&0\\0&0&-2&1&3&1\end{array}\right)
+\xrightarrow{-\frac12h_3}\left(\begin{array}{ccc|ccc}1&2&3&1&3&0\\0&3&4&2&4&0\\0&0&1&-\frac12&-\frac32&-\frac12\end{array}\right)\]
+\[\xrightarrow{h_1-3h_3,\ h_2-4h_3}\left(\begin{array}{ccc|ccc}1&2&0&\frac52&\frac{15}2&\frac32\\0&3&0&4&10&2\\0&0&1&-\frac12&-\frac32&-\frac12\end{array}\right)
+\xrightarrow{\frac13h_2,\ h_1-2h_2}\left(\begin{array}{ccc|ccc}1&0&0&-\frac16&\frac56&\frac16\\0&1&0&\frac43&\frac{10}3&\frac23\\0&0&1&-\frac12&-\frac32&-\frac12\end{array}\right).\]
+Vậy $[w_1]=(-\frac16,\frac43,-\frac12)\T$, $[w_2]=(\frac56,\frac{10}3,-\frac32)\T$, $[w_3]=(\frac16,\frac23,-\frac12)\T$.
+Thử $w_1$: $-\frac16(1,0,0)+\frac43(2,3,0)-\frac12(3,4,-2)=(-\frac16+\frac83-\frac32,\ 4-2,\ 1)=(1,2,1)$, đúng bằng cột 1 của $B$.
 \end{giai}
 
 \begin{dl} Giả sử $\{t_1,\dots,t_k\}$ là cơ sở của $\Null(A)$ và $\{w_1,\dots,w_r\}$ là cơ sở của $\Range(A)$, $k+r=m=\dim U$. Khi đó:
