@@ -3,6 +3,7 @@
 
 \section{Định thức}
 \subsection{Định nghĩa}
+\begin{vo}
 Định thức (determinant) chỉ xét cho ma trận vuông, ký hiệu $\det A$ hoặc $|A|$.
 \begin{itemize}
 \item Cấp 1: $A=(a_{11})$, $|A|=a_{11}$.
@@ -12,33 +13,38 @@
 +a_{12}(-1)^{1+2}\begin{vmatrix}a_{21}&a_{23}\\a_{31}&a_{33}\end{vmatrix}
 +a_{13}(-1)^{1+3}\begin{vmatrix}a_{21}&a_{22}\\a_{31}&a_{32}\end{vmatrix}.\]
 \end{itemize}
-\begin{dinhnghia}{định thức cấp $n$}
+\end{vo}
+\begin{dinhnghiaV}{định thức cấp $n$}
 $M_{ij}$ là ma trận cấp $n-1$ nhận được khi bỏ hàng $i$, cột $j$ của $A$; phần bù đại số (cofactor) $C_{ij}=(-1)^{i+j}\det M_{ij}$. Định nghĩa (khai triển theo hàng 1):
 \[|A|=a_{11}C_{11}+a_{12}C_{12}+\dots+a_{1n}C_{1n}.\]
 Như vậy định thức cấp $n$ được tính qua $n$ định thức cấp $n-1$.
-\end{dinhnghia}
+\end{dinhnghiaV}
 \begin{vd} Tính $\begin{vmatrix}1&2&0\\3&1&4\\2&0&1\end{vmatrix}$.\end{vd}
 \begin{giai}
 $C_{11}=\begin{vmatrix}1&4\\0&1\end{vmatrix}=1$, $C_{12}=-\begin{vmatrix}3&4\\2&1\end{vmatrix}=-(3-8)=5$. Vì $a_{13}=0$ nên không cần $C_{13}$. Vậy $|A|=1\cdot1+2\cdot5=11$.
 \end{giai}
 
+\begin{vo}
 \begin{dl}[Khai triển Laplace]
 Với mọi hàng $i$ và mọi cột $j$:
 \[|A|=a_{i1}C_{i1}+a_{i2}C_{i2}+\dots+a_{in}C_{in}=a_{1j}C_{1j}+a_{2j}C_{2j}+\dots+a_{nj}C_{nj}.\]
 \end{dl}
+\end{vo}
 
 \subsection{Ma trận tam giác}
+\begin{vo}
 Ma trận \emph{tam giác dưới} (lower triangular) có $a_{ij}=0$ khi $i<j$; \emph{tam giác trên} (upper triangular) có $a_{ij}=0$ khi $i>j$. Ví dụ tam giác dưới cấp 4:
 \[L=\begin{pmatrix}l_{11}&0&0&0\\l_{21}&l_{22}&0&0\\l_{31}&l_{32}&l_{33}&0\\l_{41}&l_{42}&l_{43}&l_{44}\end{pmatrix}.\]
-\begin{ketqua}
+\end{vo}
+\begin{ketquaV}
 Định thức ma trận tam giác bằng tích các phần tử chéo: $|A|=a_{11}a_{22}\cdots a_{nn}$.
-\end{ketqua}
+\end{ketquaV}
 \begin{proof}
 Tam giác dưới: hàng 1 chỉ có $a_{11}$ có thể khác $0$, nên $|A|=a_{11}C_{11}=a_{11}|M_{11}|$, với $M_{11}$ vẫn tam giác dưới. Lặp lại đến cấp 1. Tam giác trên: khai triển theo cột 1 (định lý Laplace) và làm tương tự.
 \end{proof}
 
 \subsection{Tính chất}
-\begin{ketqua}
+\begin{ketquaV}
 \begin{enumerate}[nosep]
 \item $\det A=\det A\T$.
 \item Đổi chỗ hai hàng (cột) thì định thức đổi dấu.
@@ -48,7 +54,7 @@ Tam giác dưới: hàng 1 chỉ có $a_{11}$ có thể khác $0$, nên $|A|=a_{
 \item Tính cộng tính theo một cột (hàng), các cột khác giữ nguyên:
 \[\det[A_1|\dots|A_{n-1}|B_n+C_n]=\det[A_1|\dots|A_{n-1}|B_n]+\det[A_1|\dots|A_{n-1}|C_n].\]
 \end{enumerate}
-\end{ketqua}
+\end{ketquaV}
 \begin{proof}
 \textbf{(1)} Quy nạp theo $n$; cấp 1 hiển nhiên. Khai triển $\det A\T$ theo cột 1: phần tử $(j,1)$ của $A\T$ là $a_{1j}$, ma trận con tương ứng là $M_{1j}\T$. Theo giả thiết quy nạp $\det M_{1j}\T=\det M_{1j}$, nên $\det A\T=\sum_j a_{1j}(-1)^{j+1}\det M_{1j}=\det A$. Do (1), mỗi tính chất đúng cho hàng thì đúng cho cột, nên chỉ cần chứng minh cho hàng.
 
@@ -60,25 +66,29 @@ Tam giác dưới: hàng 1 chỉ có $a_{11}$ có thể khác $0$, nên $|A|=a_{
 
 \textbf{(5)} Thay hàng $i$ bởi hàng $i$ cộng $c$ lần hàng $k\ne i$. Theo (6) và (4), định thức mới bằng $|A|+c\,D'$, trong đó $D'$ có hàng $i$ và hàng $k$ giống nhau, nên $D'=0$ theo (3).
 \end{proof}
+
+\begin{vo}
 \textbf{Hệ quả 1.} Có một hàng (cột) bằng $0$ thì $\det A=0$ (dùng tính chất 4 với số $0$).
 
 \textbf{Hệ quả 2.} Có hai hàng (cột) tỉ lệ thì $|A|=0$ (đưa hệ số tỉ lệ ra ngoài theo tính chất 4, còn hai hàng giống nhau, dùng tính chất 3).
-
+\end{vo}
 \begin{vd} Tính lại $\begin{vmatrix}1&2&0\\3&1&4\\2&0&1\end{vmatrix}$ bằng cách đưa về tam giác.\end{vd}
 \begin{giai}
 $H_2-3H_1=(0,-5,4)$, $H_3-2H_1=(0,-4,1)$. Sau đó $H_3-\frac45H_2=(0,0,1-\frac{16}{5})=(0,0,-\frac{11}{5})$. Định thức không đổi qua các bước này, nên $|A|=1\cdot(-5)\cdot(-\frac{11}{5})=11$.
 \end{giai}
 
 \subsection{Phần bù đại số của hàng khác}
-\begin{ketqua}
+\begin{ketquaV}
 Với $i\ne j$: $\displaystyle\sum_{k=1}^n a_{ik}C_{jk}=0$ (theo hàng) và $\displaystyle\sum_{k=1}^n a_{ki}C_{kj}=0$ (theo cột).
-\end{ketqua}
+\end{ketquaV}
 \begin{proof}
 Gọi $A'$ là ma trận nhận từ $A$ bằng cách thay hàng $j$ bởi hàng $i$. $A'$ có hai hàng giống nhau nên $|A'|=0$. Khai triển $|A'|$ theo hàng $j$: các phần bù đại số vẫn là $C_{jk}$ (vì đã bỏ hàng $j$), còn phần tử là $a_{ik}$. Vậy $\sum_k a_{ik}C_{jk}=0$. Công thức theo cột làm tương tự với cột.
 \end{proof}
 
 \subsection{Định thức của tích}
+\begin{vo}
 \begin{dl} $\det(AB)=\det A\cdot\det B$.\end{dl}
+\end{vo}
 \begin{proof}
 Dùng hai loại biến đổi hàng: đổi chỗ hai hàng (đổi dấu định thức) và cộng vào một hàng bội của hàng khác (giữ định thức). Một biến đổi hàng thực hiện trên $A$ rồi nhân với $B$ cho cùng kết quả như thực hiện nó trên $AB$, vì hàng $i$ của $AB$ bằng (hàng $i$ của $A$) nhân $B$. Khử Gauss đưa $A$ về tam giác trên $U$ với $\det U=s\det A$, $s=\pm1$; cùng các biến đổi đó đưa $AB$ về $UB$, nên $\det(UB)=s\det(AB)$.
 
@@ -90,11 +100,18 @@ Vậy $s\det(AB)=\det U\det B=s\det A\det B$, chia cho $s$.
 \end{proof}
 
 \subsection{Điều kiện khả nghịch}
+\begin{vo}
 \begin{dl} Nếu $A$ khả nghịch thì $\det A\ne0$.\end{dl}
+\end{vo}
+\begin{vo}
 \begin{proof}
 $AA^{-1}=I$ nên $\det A\cdot\det A^{-1}=\det I=1$ ($I$ là ma trận tam giác với phần tử chéo bằng $1$). Vậy $\det A\ne0$.
 \end{proof}
+\end{vo}
+\begin{vo}
 \begin{dl} Nếu $\det A\ne0$ thì $A$ khả nghịch và $A^{-1}=\dfrac{1}{\det A}C\T$, với $C=(C_{ij})$ là ma trận các phần bù đại số.\end{dl}
+\end{vo}
+\begin{vo}
 \begin{proof}
 Phần tử $(i,j)$ của $AC\T$ là $\sum_k a_{ik}C_{jk}$: bằng $|A|$ khi $i=j$ (Laplace), bằng $0$ khi $i\ne j$. Vậy
 \[\begin{pmatrix}a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\cdots&a_{nn}\end{pmatrix}
@@ -102,9 +119,10 @@ Phần tử $(i,j)$ của $AC\T$ là $\sum_k a_{ik}C_{jk}$: bằng $|A|$ khi $i=
 =\begin{pmatrix}|A|&\cdots&0\\\vdots&\ddots&\vdots\\0&\cdots&|A|\end{pmatrix}=|A|\,I.\]
 Tương tự, theo công thức cột, $C\T A=|A|\,I$. Chia cho $|A|\ne0$.
 \end{proof}
-\begin{ketqua}
+\end{vo}
+\begin{ketquaV}
 Điều kiện cần và đủ để $A$ khả nghịch là $|A|\ne0$.
-\end{ketqua}
+\end{ketquaV}
 \begin{vd} Tìm nghịch đảo của $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ bằng phần bù đại số.\end{vd}
 \begin{giai}
 $|A|=4-6=-2\ne0$. $C_{11}=4$, $C_{12}=-3$, $C_{21}=-2$, $C_{22}=1$. Do đó
@@ -112,19 +130,25 @@ $A^{-1}=\dfrac{1}{-2}\begin{pmatrix}4&-2\\-3&1\end{pmatrix}=\begin{pmatrix}-2&1\
 \end{giai}
 
 \subsection{Định lý Cramer}
+\begin{vo}
 Cho hệ $Ax=b$ với $A$ vuông cấp $n$, $D=\det A$, và $D_i$ là định thức của ma trận nhận được khi thay cột $i$ của $A$ bằng cột $b$.
+\end{vo}
+\begin{vo}
 \begin{dl}[Cramer] Nếu hệ có nghiệm $x=(x_1,\dots,x_n)\T$ thì $D\,x_i=D_i$ với mọi $i$.\end{dl}
+\end{vo}
+\begin{vo}
 \begin{proof}
 $b=Ax=x_1A_1+x_2A_2+\dots+x_nA_n$. Thay vào cột $i$ và tách theo tính cộng tính:
 \[D_i=\det[A_1|\dots|\underbrace{x_1A_1+\dots+x_nA_n}_{\text{cột }i}|\dots|A_n]=\sum_{k=1}^n x_k\det[A_1|\dots|\underbrace{A_k}_{\text{cột }i}|\dots|A_n].\]
 Với $k\ne i$, cột $A_k$ xuất hiện hai lần nên định thức bằng $0$. Chỉ còn số hạng $k=i$: $D_i=x_i\det A=x_iD$.
 \end{proof}
-\begin{ketqua}[Hệ quả]
+\end{vo}
+\begin{ketquaV}[Hệ quả]
 \begin{itemize}[nosep]
 \item $D\ne0$: hệ có nghiệm duy nhất $x_i=D_i/D$.
 \item $D=0$ và có ít nhất một $D_i\ne0$: hệ vô nghiệm.
 \end{itemize}
-\end{ketqua}
+\end{ketquaV}
 \begin{proof}
 $D\ne0$: $A$ khả nghịch nên có nghiệm duy nhất $A^{-1}b$, và theo định lý $x_i=D_i/D$. $D=0$, $D_i\ne0$: nếu có nghiệm thì $D_i=x_iD=0$, mâu thuẫn.
 \end{proof}
@@ -135,6 +159,8 @@ $D=-2$, $D_1=\begin{vmatrix}5&2\\6&4\end{vmatrix}=8$, $D_2=\begin{vmatrix}1&5\\3
 
 \section{Không gian vectơ}
 \subsection{Trường số}
+
+\begin{vo}
 $\Q,\R,\C$ là các trường số. Trên đó có hai phép tính:
 \begin{itemize}
 \item Cộng: giao hoán, kết hợp, có phần tử $0$ ($x+0=x$), mọi số có số đối.
@@ -142,10 +168,12 @@ $\Q,\R,\C$ là các trường số. Trên đó có hai phép tính:
 \item Liên hệ: phép nhân phân phối đối với phép cộng, $x(y+z)=xy+xz$.
 \end{itemize}
 Cộng theo từng thành phần: $(a,b)+(c,d)=(a+c,b+d)$; $(a,b,c)+(a',b',c')=(a+a',b+b',c+c')$.
-
+\end{vo}
 \subsection{Định nghĩa}
+\begin{vo}
 Tích Descartes: $A\times B=\{(a,b): a\in A,\ b\in B\}$.
-\begin{dinhnghia}{không gian vectơ}
+\end{vo}
+\begin{dinhnghiaV}{không gian vectơ}
 Cho tập hợp $V$, trường số $K$, phép cộng $V\times V\to V$ và phép nhân với vô hướng $K\times V\to V$. $V$ là không gian vectơ trên $K$ ($K$-không gian vectơ, không gian tuyến tính) nếu với mọi $u,v,w\in V$, $\alpha,\beta\in K$ có 10 tính chất:
 \begin{enumerate}[nosep]
 \item $u+v\in V$ (đóng).
@@ -160,9 +188,11 @@ Cho tập hợp $V$, trường số $K$, phép cộng $V\times V\to V$ và phép
 \item $1\cdot v=v$.
 \end{enumerate}
 Các phần tử của $V$ gọi là vectơ.
-\end{dinhnghia}
+\end{dinhnghiaV}
 
 \subsection{Ví dụ}
+
+\begin{vo}
 \begin{itemize}
 \item $\Q$ là $\Q$-không gian vectơ. $\R$ là không gian vectơ trên $\R$ và trên $\Q$. $\C$ là không gian vectơ trên $\Q$, $\R$, $\C$.
 \item $\R^2=\R\times\R=\{(x,y):x,y\in\R\}$ với $(x,y)+(x',y')=(x+x',y+y')$, $\alpha(x,y)=(\alpha x,\alpha y)$; phần tử không $(0,0)$, phần tử đối $(-x,-y)$. $\R^2$ là không gian vectơ trên $\R$ và trên $\Q$.
@@ -171,12 +201,12 @@ Các phần tử của $V$ gọi là vectơ.
 \item $P_n$ (đa thức hệ số thực bậc $\le n$, kể cả đa thức $0$): cộng đa thức, nhân từng hệ số với số; đa thức đối $-a_0-a_1x-\dots-a_nx^n$.
 \item $C[a,b]$ (các hàm liên tục trên $[a,b]$) với phép cộng hàm và nhân hàm với số. Tổng và bội của hàm liên tục là hàm liên tục.
 \end{itemize}
-
+\end{vo}
 \subsection{Tính chất cơ bản}
-\begin{ketqua}
+\begin{ketquaV}
 $0v=\theta$;\quad $\alpha\theta=\theta$;\quad $(-1)v=-v$;\quad $u=v\iff u+w=v+w$;\quad
 $\alpha v=\theta\iff\alpha=0$ hoặc $v=\theta$.
-\end{ketqua}
+\end{ketquaV}
 \begin{proof}
 \emph{Giản ước:} $u=v$ thì $u+w=v+w$. Ngược lại, cộng $-w$ vào hai vế của $u+w=v+w$ được $u+\theta=v+\theta$.
 
@@ -188,47 +218,58 @@ Nếu $\alpha v=\theta$ và $\alpha\ne0$ thì $v=1v=(\alpha^{-1}\alpha)v=\alpha^
 \end{proof}
 
 \section{Không gian con}
-\begin{dinhnghia}{không gian con}
+\begin{dinhnghiaV}{không gian con}
 Cho $V$ là $K$-không gian vectơ, $W\subset V$, $W\ne\varnothing$. Nếu
 \[\forall w_1,w_2\in W:\ w_1+w_2\in W;\qquad\forall\alpha\in K,\ w\in W:\ \alpha w\in W\]
 thì $W$ là một $K$-không gian vectơ, gọi là không gian con của $V$.
-\end{dinhnghia}
+\end{dinhnghiaV}
 \begin{proof}
 Hai tính đóng là giả thiết. Các đẳng thức (giao hoán, kết hợp, phân phối, $1v=v$) đúng trong $V$ nên đúng trong $W$. Lấy $w\in W$: $\theta=0w\in W$ và $-w=(-1)w\in W$.
 \end{proof}
-Lưu ý: với $w_1,w_2\in W$ ta chỉ biết sẵn $w_1+w_2\in V$; điều cần chứng minh là $w_1+w_2\in W$.
 
+\begin{vo}
+Lưu ý: với $w_1,w_2\in W$ ta chỉ biết sẵn $w_1+w_2\in V$; điều cần chứng minh là $w_1+w_2\in W$.
+\end{vo}
+\begin{vo}
 \begin{vd} Chứng minh $W=\{(x,y,0):x,y\in\R\}$ là không gian con của $\R^3$.\end{vd}
 \begin{giai}
 $(0,0,0)\in W$. $(x,y,0)+(x',y',0)=(x+x',y+y',0)\in W$; $\alpha(x,y,0)=(\alpha x,\alpha y,0)\in W$.
 \end{giai}
+\end{vo}
+\begin{vo}
 \begin{vd} Chứng minh $W=\{(x,y,z): x+2y-z=0\}$ là không gian con của $\R^3$.\end{vd}
 \begin{giai}
 $(0,0,0)\in W$. Lấy $(x_1,y_1,z_1),(x_2,y_2,z_2)\in W$, tổng là $(x_1+x_2,y_1+y_2,z_1+z_2)$. Xét
 \[(x_1+x_2)+2(y_1+y_2)-(z_1+z_2)=(x_1+2y_1-z_1)+(x_2+2y_2-z_2)=0+0=0.\]
 Với $\alpha\in\R$: $\alpha x_1+2\alpha y_1-\alpha z_1=\alpha(x_1+2y_1-z_1)=0$. Vậy $W$ đóng với cả hai phép tính.
 \end{giai}
+\end{vo}
 
 \section{Độc lập tuyến tính, phụ thuộc tuyến tính}
-\begin{dinhnghia}{tổ hợp tuyến tính}
+\begin{dinhnghiaV}{tổ hợp tuyến tính}
 Cho $v_1,\dots,v_m\in V$, $\alpha_1,\dots,\alpha_m\in K$. Tổng $\alpha_1v_1+\alpha_2v_2+\dots+\alpha_mv_m$ gọi là một tổ hợp tuyến tính của $v_1,\dots,v_m$.
-\end{dinhnghia}
+\end{dinhnghiaV}
+\begin{vo}
 Nếu $\alpha_1=\dots=\alpha_m=0$ thì tổ hợp bằng $\theta$ (nghiệm tầm thường).
-\begin{dinhnghia}{độc lập tuyến tính}
+\end{vo}
+\begin{dinhnghiaV}{độc lập tuyến tính}
 $v_1,\dots,v_m$ độc lập tuyến tính (đltt) nếu
 \[\alpha_1v_1+\dots+\alpha_mv_m=\theta\ \Longrightarrow\ \alpha_1=\dots=\alpha_m=0.\]
 Ngược lại, tức có bộ $\alpha_i$ không đồng thời bằng $0$ (nghiệm không tầm thường, non-trivial solution), hệ phụ thuộc tuyến tính (pttt).
-\end{dinhnghia}
-Nếu $(\alpha_1,\dots,\alpha_m)$ là nghiệm của $\alpha_1v_1+\dots+\alpha_mv_m=\theta$ thì $(\beta\alpha_1,\dots,\beta\alpha_m)$ cũng là nghiệm với mọi $\beta\in K$, vì vế trái bằng $\beta\theta=\theta$.
+\end{dinhnghiaV}
 
-\begin{ketqua}[Tính chất]
+\begin{vo}
+Nếu $(\alpha_1,\dots,\alpha_m)$ là nghiệm của $\alpha_1v_1+\dots+\alpha_mv_m=\theta$ thì $(\beta\alpha_1,\dots,\beta\alpha_m)$ cũng là nghiệm với mọi $\beta\in K$, vì vế trái bằng $\beta\theta=\theta$.
+\end{vo}
+\begin{ketquaV}[Tính chất]
 \begin{enumerate}[nosep]
 \item Mọi hệ chứa $\theta$ đều pttt.
 \item Hệ con của hệ đltt cũng đltt; hệ chứa một hệ con pttt thì pttt.
 \item Với $m\ge2$: hệ đltt khi và chỉ khi không vectơ nào biểu diễn được qua các vectơ còn lại.
 \item Nếu một vectơ biểu diễn được qua một hệ đltt thì biểu diễn đó duy nhất.
 \end{enumerate}
-\end{ketqua}
+\end{ketquaV}
+\begin{vo}
 \begin{proof}
 \textbf{(1)} Giả sử $v_1=\theta$. Khi đó $1v_1+0v_2+\dots+0v_m=\theta$ với hệ số $1\ne0$.
 
@@ -239,39 +280,45 @@ Nếu $(\alpha_1,\dots,\alpha_m)$ là nghiệm của $\alpha_1v_1+\dots+\alpha_m
 
 \textbf{(4)} Giả sử $v=\sum\alpha_iv_i=\sum\beta_iv_i$. Trừ hai đẳng thức: $\sum(\alpha_i-\beta_i)v_i=\theta$. Do đltt nên $\alpha_i-\beta_i=0$, tức $\alpha_i=\beta_i$.
 \end{proof}
+\end{vo}
 
 \section{Bao tuyến tính, hệ sinh, cơ sở}
-\begin{dinhnghia}{bao tuyến tính}
+\begin{dinhnghiaV}{bao tuyến tính}
 $\spn(v_1,\dots,v_m)=\{\alpha_1v_1+\dots+\alpha_mv_m:\ \alpha_1,\dots,\alpha_m\in K\}$.
-\end{dinhnghia}
+\end{dinhnghiaV}
+\begin{vo}
 \begin{dl}
 $\spn(v_1,\dots,v_m)$ là không gian con của $V$, và là không gian con bé nhất chứa $v_1,\dots,v_m$. Ta gọi nó là không gian con sinh bởi $v_1,\dots,v_m$.
 \end{dl}
+\end{vo}
 \begin{proof}
 Nó khác rỗng vì chứa $\theta$. $\sum\alpha_iv_i+\sum\beta_iv_i=\sum(\alpha_i+\beta_i)v_i$ và $\lambda\sum\alpha_iv_i=\sum(\lambda\alpha_i)v_i$, nên đóng. Mỗi $v_k$ thuộc bao (hệ số $1$ ở $v_k$, $0$ chỗ khác). Nếu $W$ là không gian con chứa mọi $v_i$ thì do đóng, $W$ chứa mọi $\sum\alpha_iv_i$, tức $\spn\subset W$.
 \end{proof}
-\begin{dinhnghia}{hệ sinh, cơ sở}
+\begin{dinhnghiaV}{hệ sinh, cơ sở}
 $v_1,\dots,v_n$ là \emph{hệ sinh} của $V$ nếu mọi vectơ của $V$ biểu diễn tuyến tính được qua chúng. $v_1,\dots,v_n$ là \emph{cơ sở} của $V$ nếu là hệ sinh đltt.
-\end{dinhnghia}
-\begin{ketqua}
+\end{dinhnghiaV}
+\begin{ketquaV}
 Mọi vectơ của $V$ có đúng một cách biểu diễn tuyến tính qua một cơ sở (có biểu diễn vì là hệ sinh, duy nhất vì đltt).
-\end{ketqua}
+\end{ketquaV}
+\begin{vo}
 \begin{dl}
 Nếu một cơ sở của $V$ có $n$ vectơ thì mọi cơ sở khác cũng có đúng $n$ vectơ. Số $n$ gọi là số chiều của $V$: $\dim V=n$.
 \end{dl}
+\end{vo}
 \begin{proof}
 Trước hết: nếu $V$ có hệ sinh $e_1,\dots,e_n$ thì mọi hệ $u_1,\dots,u_p$ với $p>n$ đều pttt. Thật vậy, viết $u_j=\sum_{i=1}^n a_{ij}e_i$. Khi đó $\sum_j x_ju_j=\sum_i\big(\sum_j a_{ij}x_j\big)e_i$. Hệ $\sum_j a_{ij}x_j=0$ $(i=1,\dots,n)$ có $n$ phương trình, $p>n$ ẩn; khử Gauss được dạng bậc thang có ít nhất một ẩn tự do (không có dòng vô nghiệm vì vế phải bằng $0$), nên có nghiệm khác $0$. Vậy $\sum x_ju_j=\theta$ không tầm thường.
 
 Cho hai cơ sở có $n$ và $p$ vectơ. Cơ sở thứ hai đltt, cơ sở thứ nhất là hệ sinh nên $p\le n$. Đổi vai trò được $n\le p$. Vậy $p=n$.
 \end{proof}
-\begin{ketqua}
+\begin{ketquaV}
 Khi $\dim V=n$: hệ sinh có $n$ vectơ là cơ sở; hệ đltt có $n$ vectơ là cơ sở.
-\end{ketqua}
+\end{ketquaV}
 \begin{proof}
 \emph{Hệ sinh $n$ vectơ:} nếu pttt thì có một vectơ biểu diễn qua các vectơ còn lại, bỏ nó đi vẫn là hệ sinh gồm $n-1$ vectơ. Khi đó cơ sở $n$ vectơ (đltt) phải pttt theo khẳng định ở chứng minh trên, vô lý. Vậy hệ đltt. (Khi $n=1$, hệ sinh một vectơ khác $\theta$ nên đltt.)
 
 \emph{Hệ đltt $n$ vectơ $u_1,\dots,u_n$:} với mọi $v$, hệ $u_1,\dots,u_n,v$ có $n+1$ vectơ nên pttt: $\sum\alpha_iu_i+\beta v=\theta$ không tầm thường. Nếu $\beta=0$ thì mọi $\alpha_i=0$, mâu thuẫn. Vậy $\beta\ne0$ và $v=\sum(-\alpha_i/\beta)u_i$.
 \end{proof}
+\begin{vo}
 \begin{vd} Chứng minh $e_1=(1,0,0)\T$, $e_2=(0,1,0)\T$, $e_3=(0,0,1)\T$ là cơ sở của $\R^3$ (cơ sở chính tắc).\end{vd}
 \begin{giai}
 Hệ sinh: $(x,y,z)\T=xe_1+ye_2+ze_3$.
@@ -280,3 +327,4 @@ Hệ sinh: $(x,y,z)\T=xe_1+ye_2+ze_3$.
 
 Vậy là cơ sở và $\dim\R^3=3$.
 \end{giai}
+\end{vo}
